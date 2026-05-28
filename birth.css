@@ -1,0 +1,70 @@
+.add-birthday-form {
+  background-color: #fff0f6;
+  border: 2px solid #ff66a3;
+  border-radius: 12px;
+  padding: 20px;
+  width: 320px;
+  margin: 20px auto;
+  box-shadow: 0 4px 8px rgba(255, 102, 163, 0.2);
+  font-family: 'Poppins', sans-serif;
+  color: #d6336c;
+}
+
+.add-birthday-form h3 {
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  color: #ff4081;
+}
+
+.add-birthday-form label {
+  font-weight: 600;
+  font-size: 1em;
+  display: block;
+}
+
+.add-birthday-form input[type="file"],
+.add-birthday-form input[type="text"] {
+  width: 100%;
+  padding: 10px 8px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1.5px solid #ff8fb1;
+  font-size: 1em;
+  outline-color: #ff4081;
+  transition: border-color 0.3s ease;
+}
+
+.add-birthday-form input[type="file"]:focus,
+.add-birthday-form input[type="text"]:focus {
+  border-color: #d6336c;
+}
+
+.add-birthday-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background-color: #ff4081;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-birthday-form button:hover {
+  background-color: #d6336c;
+}
+
+#photoPreview img {
+  display: block;
+  max-width: 150px;
+  max-height: 150px;
+  border-radius: 50%;
+  margin: 10px auto 0 auto;
+  box-shadow: 0 0 12px rgba(255, 64, 129, 0.4);
+}

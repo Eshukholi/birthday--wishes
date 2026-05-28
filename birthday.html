@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upload Birthday Info</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff0f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #ff66a3;
+      width: 320px;
+      text-align: center;
+    }
+    input[type=text], input[type=file] {
+      width: 100%;
+      padding: 10px 8px;
+      margin: 10px 0 20px;
+      border-radius: 6px;
+      border: 1.5px solid #ff8fb1;
+      outline-color: #ff4081;
+      font-size: 1em;
+    }
+    button {
+      background-color: #ff4081;
+      color: white;
+      font-weight: bold;
+      font-size: 1.1em;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #d6336c;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Add Birthday Wish</h2>
+    <form id="birthdayForm">
+      <input type="text" id="nameInput" placeholder="Enter name" required />
+      <input type="file" id="photoInput" accept="image/*" required />
+      <button type="submit">Add Birthday</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('birthdayForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('nameInput').value.trim();
+      const file = document.getElementById('photoInput').files[0];
+
+      if (!file) {
+        alert('Please upload a photo.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        localStorage.setItem('birthdayName', name);
+        localStorage.setItem('birthdayPhoto', event.target.result);
+        window.location.href = 'index.html'; // Redirect to birthday page
+      };
+      reader.readAsDataURL(file);
+    });
+    
+  </script>
+</body>
+</html>
